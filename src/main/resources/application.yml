@@ -79,6 +79,12 @@ evidencias:
   bucket: ${EVIDENCIAS_BUCKET:descortezadores-archivos-prod}
   prefijo: evidencias/
   region: ${EVIDENCIAS_REGION:us-east-1}
+  # Solo testing (Raspberry): con la variable EVIDENCIAS_LOCAL_DIR (evidencias.local.dir) las fotos
+  # salen de ese directorio y no de S3. Aquí no se declara a propósito: su sola presencia activa el modo.
+  # La firma de sus URLs usa EVIDENCIAS_SECRETO o, si no está, el secreto de los JWT.
+  local:
+    secreto: ${EVIDENCIAS_SECRETO:}
+    url-base: ${EVIDENCIAS_URL_BASE:/api}
   vigencia: 5m
 
 # micronaut-management llega transitivamente; su /health chocaría con HealthController.

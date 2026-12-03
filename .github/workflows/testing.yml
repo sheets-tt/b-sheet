@@ -33,8 +33,11 @@ jobs:
             --label tt.sheets.testing=api \
             -t sheets-testing-api:latest -t "sheets-testing-api:${GITHUB_SHA::12}" .
 
-      - name: Publicar el compose del ambiente
-        run: install -m 644 infra/testing/compose.yaml "$DIR/compose.yaml"
+      - name: Publicar el compose del ambiente y las fotos demo
+        run: |
+          install -m 644 infra/testing/compose.yaml "$DIR/compose.yaml"
+          install -d -m 755 "$DIR/evidencias"
+          install -m 644 infra/testing/evidencias/* "$DIR/evidencias/"
 
       - name: Levantar db y api
         run: |

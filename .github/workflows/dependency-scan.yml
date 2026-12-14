@@ -58,7 +58,7 @@ jobs:
       - name: Comentar en el PR
         # Los PRs de Dependabot y de forks tienen token de solo lectura: ahí basta el resumen del job.
         if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: dependency-scan
           path: comment.md
